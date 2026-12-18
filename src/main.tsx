@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './index.css';
 
 import App from './App.tsx';
+import ScrollToTop from './components/scrollToTop.tsx';
 import Home from './pages/home.tsx';
 import About from './pages/about.tsx';
 import Projects from './pages/projects.tsx';
@@ -14,6 +15,7 @@ import Donate from './pages/donate.tsx';
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route element={<App />}>
