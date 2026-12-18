@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
-import { Landmark, Send, Upload } from 'lucide-react';
+import { CircleCheck, Landmark, Send, Upload, X } from 'lucide-react';
 import { usePageMotion } from '../hooks/usePageMotion';
 
 const RSA_EMAIL = 'roadsafetyacademy.lk@gmail.com';
@@ -19,6 +19,7 @@ const bankDetails = [
 
 export default function Donate() {
   const rootRef = usePageMotion<HTMLDivElement>();
+  const successDialogRef = useRef<HTMLDialogElement>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -30,6 +31,11 @@ export default function Donate() {
   const [slip, setSlip] = useState<File | null>(null);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState('');
+  const [success, setSuccess] = useState(false);
+
+  useEffect(() => {
+    if (success) successDialogRef.current?.showModal();
+  }, [success]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -48,6 +54,7 @@ export default function Donate() {
     const form = e.currentTarget;
     setSending(true);
     setStatus('');
+    setSuccess(false);
     try {
       const response = await fetch('/api/donate', { method: 'POST', body: new FormData(form) });
       const result = await response.json();
@@ -55,7 +62,7 @@ export default function Donate() {
       form.reset();
       setFormData({ name: '', email: '', phone: '', amount: '', reference: '', remarks: '' });
       setSlip(null);
-      setStatus('Thank you. Your details and receipt have been sent.');
+      setSuccess(true);
     } catch {
       setStatus(`Sorry, this could not be sent. Please email your details and receipt to ${RSA_EMAIL}.`);
     } finally {
@@ -214,6 +221,35 @@ export default function Donate() {
           </div>
         </div>
       </section>
+      <dialog
+        ref={successDialogRef}
+        className="donation-success"
+        aria-labelledby="donation-success-title"
+        onClose={() => setSuccess(false)}
+      >
+        <button
+          type="button"
+          className="donation-success__close"
+          aria-label="Close thank-you message"
+          onClick={() => successDialogRef.current?.close()}
+        >
+          <X aria-hidden="true" />
+        </button>
+        <CircleCheck className="donation-success__icon" aria-hidden="true" />
+        <p className="eyebrow">Donation received</p>
+        <h2 id="donation-success-title" className="heading-sm">Thank you for your generosity</h2>
+        <p className="donation-success__message">
+          Your donation details and receipt have been sent to our team. Your support helps make
+          Sri Lankan roads safer for everyone.
+        </p>
+        <button
+          type="button"
+          className="btn donation-success__done"
+          onClick={() => successDialogRef.current?.close()}
+        >
+          Done
+        </button>
+      </dialog>
     </div>
   );
 }
