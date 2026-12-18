@@ -151,7 +151,7 @@ export default function About() {
   const rootRef = usePageMotion<HTMLDivElement>();
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} className="about-page">
       <section className="page-hero">
         <p className="eyebrow">About Us</p>
         <h1 className="heading-xl reveal-16" data-reveal data-delay="0">
@@ -260,7 +260,7 @@ export default function About() {
         <h2 className="heading-lg reveal-32" data-reveal data-delay="0">
           Seven objectives, one mission.
         </h2>
-        <div className="card-grid cols-4">
+        <div className="card-grid cols-3">
           {objectives.map((item, i) => (
             <div key={item.title} className="card reveal-32" data-reveal data-delay={(i % 4) * 90}>
               <span className="story-index">{pad(i + 1)}</span>
@@ -294,7 +294,7 @@ export default function About() {
         <h2 className="heading-lg reveal-32" data-reveal data-delay="0">
           What we stand for.
         </h2>
-        <div className="card-grid cols-4">
+        <div className="card-grid cols-3">
           {values.map((item, i) => (
             <div key={item.title} className="card reveal-32" data-reveal data-delay={(i % 4) * 90}>
               <span className="story-index">{pad(i + 1)}</span>

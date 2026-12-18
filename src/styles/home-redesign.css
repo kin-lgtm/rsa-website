@@ -1,17 +1,17 @@
 /* Road Safety Academy homepage redesign
    Uses proposal reference images in /public/images/road-safety-academy.
-   Palette: deep navy, warm white and safety red. */
+   Palette: deep red, warm white and safety red. */
 
 .rsa-home {
   --rsa-ink: #172a35;
-  --rsa-navy: #102b3a;
-  --rsa-navy-deep: #0a202c;
+  --rsa-navy: #8f0b20;
+  --rsa-navy-deep: #5c0713;
   --rsa-muted: #64747b;
   --rsa-paper: #f6f5f1;
   --rsa-white: #fff;
   --rsa-line: rgba(23, 42, 53, .14);
   --rsa-red: #c8102e;
-  --rsa-red-light: #ff6b6b;
+  --rsa-red-light: #ffb3b3;
   color: var(--rsa-ink);
   background: var(--rsa-paper);
   overflow: clip;
@@ -24,7 +24,7 @@
   min-height: min(800px, 88vh);
   min-height: min(800px, 88svh);
   position: relative; display: flex; align-items: center;
-  color: #fff; background: var(--rsa-navy-deep); isolation: isolate;
+  color: #fff; background: #0a202c; isolation: isolate;
 }
 .rsa-hero-image, .rsa-hero-shade { position: absolute; inset: 0; z-index: -1; }
 .rsa-hero-image {
@@ -39,7 +39,7 @@
 .rsa-hero-content { padding-block: 110px 100px; position: relative; }
 .rsa-kicker { display: flex; align-items: center; gap: 11px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
 .rsa-kicker-light { color: rgba(255,255,255,.84); }
-.rsa-kicker-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--rsa-red-light); box-shadow: 0 0 0 5px rgba(255,107,107,.22); }
+.rsa-kicker-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--rsa-red-light); box-shadow: 0 0 0 5px rgba(255,179,179,.24); }
 .rsa-hero h1 { font-size: clamp(3.4rem, 7.2vw, 6.6rem); line-height: .98; letter-spacing: -.065em; font-weight: 650; max-width: 900px; margin: 34px 0 26px; }
 .rsa-home h2 em { color: var(--rsa-red); font-style: normal; }
 .rsa-hero h1 em, .rsa-home .rsa-learning h2 em, .rsa-home .rsa-cta h2 em { color: var(--rsa-red-light); font-style: normal; }
@@ -62,7 +62,7 @@
 .rsa-fact-value small { font-size: .45em; letter-spacing: 0; font-weight: 600; }
 .rsa-fact-label { font-size: 11px; line-height: 1.5; color: var(--rsa-muted); }
 .rsa-fact-statement { background: var(--rsa-navy); }
-.rsa-fact-statement .rsa-fact-label { color: #c4d0d4; text-transform: uppercase; letter-spacing: .12em; }
+.rsa-fact-statement .rsa-fact-label { color: #f3d5d8; text-transform: uppercase; letter-spacing: .12em; }
 .rsa-fact-statement strong { color: white; font-size: 17px; line-height: 1.45; font-weight: 600; }
 .rsa-section { padding: 115px 0; }
 .rsa-intro { background: var(--rsa-paper); }
@@ -94,14 +94,14 @@
 .rsa-learning { display: grid; grid-template-columns: .9fr 1.1fr; background: var(--rsa-navy); color: #fff; }
 .rsa-learning-image { min-height: 760px; background: url('/images/academy-building.png') center/cover no-repeat; }
 .rsa-learning-panel { padding: 100px clamp(40px, 7vw, 115px) 95px; }
-.rsa-eyebrow-light { color: #ff8a8a; }
+.rsa-eyebrow-light { color: #ffb3b3; }
 .rsa-learning-panel h2 { font-size: clamp(2.7rem, 4vw, 4rem); }
-.rsa-learning-lead { color: #c2cfd3; font-size: 14px; line-height: 1.85; max-width: 550px; margin: 25px 0 32px; }
+.rsa-learning-lead { color: #f3d5d8; font-size: 14px; line-height: 1.85; max-width: 550px; margin: 25px 0 32px; }
 .rsa-principles { border-top: 1px solid rgba(255,255,255,.18); margin-bottom: 30px; }
 .rsa-principle { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
 .rsa-principle > span { color: var(--rsa-red-light); font-size: 11px; font-weight: 800; padding-top: 3px; }
 .rsa-principle h3 { margin: 0 0 7px; font-size: 16px; font-weight: 650; }
-.rsa-principle p { margin: 0; color: #bdcbd0; font-size: 12px; line-height: 1.7; max-width: 440px; }
+.rsa-principle p { margin: 0; color: #eeccd0; font-size: 12px; line-height: 1.7; max-width: 440px; }
 .rsa-button-light { color: var(--rsa-ink); background: #fff; border: 1px solid #fff; }
 .rsa-button-light:hover { background: #e9edf0; }
 .rsa-location { padding: 112px 0; background: var(--rsa-paper); }
@@ -115,10 +115,10 @@
 .rsa-location-detail span:last-child { font-size: 11px; color: var(--rsa-muted); }
 .rsa-cta { position: relative; isolation: isolate; background: var(--rsa-navy-deep); color: #fff; overflow: hidden; }
 .rsa-cta-bg { position: absolute; z-index: -1; inset: 0; opacity: .22; background: url('/images/roundabout-training.png') center/cover no-repeat; }
-.rsa-cta::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(7,24,34,.97), rgba(7,24,34,.75)); }
+.rsa-cta::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(72,4,14,.97), rgba(72,4,14,.75)); }
 .rsa-cta-content { padding-block: 105px 115px; }
 .rsa-cta h2 { font-size: clamp(3.2rem, 6.2vw, 5.8rem); }
-.rsa-cta > .rsa-container > p:not(.rsa-eyebrow) { max-width: 490px; color: #c3d0d4; font-size: 14px; line-height: 1.8; margin: 24px 0 0; }
+.rsa-cta > .rsa-container > p:not(.rsa-eyebrow) { max-width: 490px; color: #f3d5d8; font-size: 14px; line-height: 1.8; margin: 24px 0 0; }
 @media (max-width: 900px) {
   .rsa-container { width: min(100% - 40px, 720px); }
   .rsa-hero { min-height: 730px; min-height: 78svh; }
@@ -168,3 +168,7 @@
 @media (prefers-reduced-motion: reduce) {
   .rsa-home *, .rsa-home *::before, .rsa-home *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* A red button would disappear on the red call-to-action, so invert it there. */
+.rsa-cta .rsa-button-primary { background: #fff; color: var(--rsa-red); border-color: #fff; }
+.rsa-cta .rsa-button-primary:hover { background: #ffe5e8; }

@@ -2285,3 +2285,63 @@ main {
     animation: none;
   }
 }
+
+/* ===== About page: centred headings and roomier cards ===== */
+.about-page .page-hero,
+.about-page .section,
+.about-page .identity-cell {
+  text-align: center;
+}
+
+.about-page .eyebrow {
+  justify-content: center;
+}
+
+.about-page .heading-xl,
+.about-page .heading-lg,
+.about-page .lead {
+  margin-inline: auto;
+}
+
+.about-page .card {
+  padding: 2.75rem 2.5rem;
+}
+
+.about-page .card-title {
+  font-size: 1.5rem;
+}
+
+.about-page .statement {
+  font-size: 1.3125rem;
+}
+
+.about-page .body-muted {
+  font-size: 1.3125rem;
+}
+
+/* Long paragraphs in cards and the mapping rows are easier to read left-aligned. */
+.about-page .card .body-muted,
+.about-page .protect-row {
+  text-align: left;
+}
+
+.about-page .heading-lg,
+.about-page .heading-xl {
+  max-width: 32ch;
+}
+
+.about-page .eyebrow {
+  font-size: 1.125rem;
+}
+
+.about-page .protect-grid {
+  max-width: 76rem;
+}
+
+.about-page .protect-objective {
+  font-size: 1.5rem;
+}
+
+.about-page .protect-expression {
+  font-size: 1.25rem;
+}
