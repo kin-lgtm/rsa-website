@@ -1,4 +1,4 @@
-/* Road Safety Academy — site-wide editorial theme (navy / amber on warm white).
+/* Road Safety Academy — site-wide editorial theme (navy / red on warm white).
    Global (unscoped): the whole site now uses this design language, so
    there is no more "other theme" to protect against. Rules here are not
    wrapped in a Tailwind @layer, so they always win over Tailwind's
@@ -47,9 +47,9 @@ html {
   --muted: #64747b;
   --line: rgba(23, 42, 53, 0.14);
   --line-strong: rgba(23, 42, 53, 0.22);
-  --accent: #e8a33d;
-  --accent-2: #a8752d;
-  --accent-gradient: linear-gradient(135deg, #a8752d 0%, #e8a33d 100%);
+  --accent: #c8102e;
+  --accent-2: #8f0b20;
+  --accent-gradient: linear-gradient(135deg, #8f0b20 0%, #c8102e 100%);
   --gutter: 2.5rem;
   --section: 9rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
