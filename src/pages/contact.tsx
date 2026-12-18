@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, Navigation, ExternalLink, Building2 } from 'lucide-react';
+import { MapPin, Send, Navigation, ExternalLink, Building2 } from 'lucide-react';
 import { usePageMotion } from '../hooks/usePageMotion';
 
 interface LocationInfo {
@@ -39,31 +39,15 @@ const LOCATIONS: LocationInfo[] = [
   },
 ];
 
-const infoCards = [
+const officers = [
+  { name: 'Rtn. (Mr.) Ratnam Kajendrakumar', role: 'President - RSA', mobile: '+94 76 390 0638' },
   {
-    icon: MapPin,
-    title: 'Address',
-    lines: [
-      'No. 52, MSP Pre-School',
-      'Anandanagar, Post Code: 44000',
-      'Kilinochchi, Sri Lanka.',
-    ],
+    name: 'Rtn. (Eng., Dr.) Thillaiampalam Sivakumar',
+    role: 'Secretary - RSA',
+    mobile: '+94 777 911 944',
+    email: 'roadsafetyacademy.lk@gmail.com',
   },
-  {
-    icon: Phone,
-    title: 'Phone',
-    lines: ['+94 7777911944'],
-  },
-  {
-    icon: Mail,
-    title: 'Email',
-    lines: ['roadsafetyacademy.lk@gmail.com'],
-  },
-  {
-    icon: Clock,
-    title: 'Secretary - RSA',
-    lines: ['Rtn. (Eng., Dr.) T. Sivakumar'],
-  },
+  { name: 'Rtn. (Mr.) Jaseelan Ramachchandran', role: 'Treasurer - RSA', mobile: '+94 77 966 0031' },
 ];
 
 const reasons = [
@@ -124,29 +108,41 @@ export default function Contact() {
       </section>
 
       <section className="section section--tight">
-        <div className="card-grid cols-4">
-          {infoCards.map((card, i) => (
-            <div key={card.title} className="card reveal-32" data-reveal data-delay={i * 90}>
-              <div className="icon-badge">
-                <card.icon />
-              </div>
-              <p className="card-title">{card.title}</p>
-              <p className="body-muted">
-                {card.lines.map((line, li) => (
-                  <span key={li}>
-                    {line}
-                    {li < card.lines.length - 1 && <br />}
-                  </span>
-                ))}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section section--tight">
         <div className="form-grid">
           <div className="reveal-32" data-reveal data-delay="0">
+            <p className="eyebrow">Our Officers</p>
+            <h2 className="heading-sm">Contact us directly</h2>
+            <table className="officer-table">
+              <tbody>
+                {officers.map((officer) => (
+                  <tr key={officer.role}>
+                    <td>
+                      <strong>{officer.name}</strong>
+                      <span>{officer.role}</span>
+                      <span>
+                        Mobile: <a href={`tel:${officer.mobile.replace(/ /g, '')}`}>{officer.mobile}</a>
+                      </span>
+                      {officer.email && (
+                        <span>
+                          Email: <a href={`mailto:${officer.email}`}>{officer.email}</a>
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="eyebrow" style={{ marginTop: '2.5rem' }}>
+              Why Contact Us?
+            </p>
+            <ul className="bullet-list">
+              {reasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="reveal-32" data-reveal data-delay="120">
             <p className="eyebrow">Get In Touch</p>
             <h2 className="heading-sm">Send us a message</h2>
             <form onSubmit={handleSubmit} style={{ marginTop: '2rem' }}>
@@ -224,8 +220,9 @@ export default function Contact() {
               <p className="caption-muted" role="status">{status}</p>
             </form>
           </div>
+        </div>
 
-          <div className="reveal-32" data-reveal data-delay="120">
+        <div className="contact-map reveal-32" data-reveal data-delay="0">
             <p className="eyebrow">Find Us</p>
             <h2 className="heading-sm">Visit the Office &amp; Site</h2>
 
@@ -279,15 +276,6 @@ export default function Contact() {
                 <p className="map-meta-context">{activeLoc.landmark}</p>
               </div>
             </div>
-            <p className="eyebrow" style={{ marginTop: '2.5rem' }}>
-              Why Contact Us?
-            </p>
-            <ul className="bullet-list">
-              {reasons.map((reason) => (
-                <li key={reason}>{reason}</li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
     </div>

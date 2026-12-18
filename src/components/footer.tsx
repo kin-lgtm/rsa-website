@@ -44,7 +44,7 @@ export default function Footer() {
             </li>
             <li>
               <Phone />
-              +94 7777911944
+              +94 777 911 944
             </li>
             <li>
               <MapPin />

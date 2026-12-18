@@ -2454,3 +2454,42 @@ main {
 .about-page .protect-expression {
   font-size: 1.25rem;
 }
+
+/* ===== Contact page: officers table and full-width map ===== */
+.officer-table {
+  width: 100%;
+  margin-top: 2rem;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.officer-table td {
+  border: 1px solid var(--line-strong);
+  padding: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.officer-table strong,
+.officer-table span {
+  display: block;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.officer-table span {
+  color: var(--muted);
+}
+
+.officer-table a {
+  color: var(--accent);
+}
+
+.contact-map {
+  margin-top: 4rem;
+}
+
+@media (min-width:1024px) {
+  .contact-map .map-frame-wrapper {
+    aspect-ratio: 16/6;
+  }
+}
