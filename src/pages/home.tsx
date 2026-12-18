@@ -101,7 +101,7 @@ export default function Home() {
       finishPreloader();
     } else {
       const startTime = performance.now();
-      const COUNT_MS = 2000;
+      const COUNT_MS = 300;
       const tickCount = (now: number) => {
         if (!mounted) return;
         const t = Math.min(1, (now - startTime) / COUNT_MS);
@@ -117,7 +117,7 @@ export default function Home() {
           preloader.classList.add('wipe');
           const id2 = window.setTimeout(finishPreloader, 650);
           timeouts.push(id2);
-        }, 300 + 200);
+        }, 50);
         timeouts.push(id1);
       }
     }
@@ -679,7 +679,7 @@ export default function Home() {
                 <div className="rsa-facility-image-wrap">
                   <img
                     className="rsa-facility-image"
-                    src="/images/training-track.png"
+                    src="/images/training-track.webp"
                     alt="Professional Driver Training Track"
                     loading="lazy"
                     decoding="async"
@@ -701,7 +701,7 @@ export default function Home() {
                 <div className="rsa-facility-image-wrap">
                   <img
                     className="rsa-facility-image"
-                    src="/images/driving-simulator.png"
+                    src="/images/driving-simulator.webp"
                     alt="High-Fidelity Driving Simulation Labs"
                     loading="lazy"
                     decoding="async"
@@ -723,7 +723,7 @@ export default function Home() {
                 <div className="rsa-facility-image-wrap">
                   <img
                     className="rsa-facility-image"
-                    src="/images/vehicle-inspection.png"
+                    src="/images/vehicle-inspection.webp"
                     alt="Vehicle Testing & Brake Inspection Facility"
                     loading="lazy"
                     decoding="async"
@@ -745,7 +745,7 @@ export default function Home() {
                 <div className="rsa-facility-image-wrap">
                   <img
                     className="rsa-facility-image"
-                    src="/images/academy-building.png"
+                    src="/images/academy-building.webp"
                     alt="Academic and Administrative Centre Complex"
                     loading="lazy"
                     decoding="async"

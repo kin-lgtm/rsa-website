@@ -24,7 +24,7 @@ export const projects: Project[] = [
     title: 'Murugananda School Road Safety Campaign',
     description:
       'A grassroots road safety awareness session organized at Murugananda School, Murasumoddai, igniting the community initiative to protect student pedestrians.',
-    image: '/gallery-2.png',
+    image: '/gallery-2.webp',
     status: 'Completed',
     location: 'Murasumoddai, Kilinochchi',
     year: '2024',
