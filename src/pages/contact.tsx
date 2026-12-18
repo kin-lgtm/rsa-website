@@ -85,11 +85,26 @@ export default function Contact() {
     subject: '',
     message: '',
   });
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState('');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+    const form = e.currentTarget;
+    setSending(true);
+    setStatus('');
+    try {
+      const response = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      form.reset();
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+      setStatus('Thank you for your message. We will get back to you soon.');
+    } catch {
+      setStatus('Sorry, your message could not be sent. Please email roadsafetyacademy.lk@gmail.com.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -194,10 +209,19 @@ export default function Contact() {
                   placeholder="Your message here..."
                 ></textarea>
               </div>
-              <button type="submit" className="btn btn-block">
+              <input
+                type="text"
+                name="website"
+                className="field-file"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+              <button type="submit" className="btn btn-block" disabled={sending}>
                 <Send />
-                Send Message
+                {sending ? 'Sending...' : 'Send Message'}
               </button>
+              <p className="caption-muted" role="status">{status}</p>
             </form>
           </div>
 
