@@ -1,6 +1,6 @@
 /* Road Safety Academy homepage redesign
    Uses proposal reference images in /public/images/road-safety-academy.
-   Palette: deep navy, warm white and restrained safety amber. */
+   Palette: deep navy, warm white and safety red. */
 
 .rsa-home {
   --rsa-ink: #172a35;
@@ -10,7 +10,8 @@
   --rsa-paper: #f6f5f1;
   --rsa-white: #fff;
   --rsa-line: rgba(23, 42, 53, .14);
-  --rsa-amber: #e8a33d;
+  --rsa-red: #c8102e;
+  --rsa-red-light: #ff6b6b;
   color: var(--rsa-ink);
   background: var(--rsa-paper);
   overflow: clip;
@@ -38,19 +39,20 @@
 .rsa-hero-content { padding-block: 110px 100px; position: relative; }
 .rsa-kicker { display: flex; align-items: center; gap: 11px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
 .rsa-kicker-light { color: rgba(255,255,255,.84); }
-.rsa-kicker-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--rsa-amber); box-shadow: 0 0 0 5px rgba(232,163,61,.15); }
+.rsa-kicker-mark { width: 8px; height: 8px; border-radius: 50%; background: var(--rsa-red-light); box-shadow: 0 0 0 5px rgba(255,107,107,.22); }
 .rsa-hero h1 { font-size: clamp(3.4rem, 7.2vw, 6.6rem); line-height: .98; letter-spacing: -.065em; font-weight: 650; max-width: 900px; margin: 34px 0 26px; }
-.rsa-hero h1 em, .rsa-home h2 em { color: var(--rsa-amber); font-style: normal; }
+.rsa-home h2 em { color: var(--rsa-red); font-style: normal; }
+.rsa-hero h1 em, .rsa-home .rsa-learning h2 em, .rsa-home .rsa-cta h2 em { color: var(--rsa-red-light); font-style: normal; }
 .rsa-hero-copy { max-width: 550px; color: rgba(255,255,255,.78); font-size: clamp(1rem, 1.45vw, 1.15rem); line-height: 1.8; margin: 0; }
 .rsa-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
 .rsa-button { display: inline-flex; align-items: center; justify-content: center; gap: 25px; min-height: 52px; padding: 0 22px; font-size: 13px; font-weight: 700; border-radius: 3px; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
 .rsa-button:hover { transform: translateY(-2px); }
-.rsa-button-primary { background: var(--rsa-amber); color: #172a35; border: 1px solid var(--rsa-amber); }
-.rsa-button-primary:hover { background: #f2b657; }
+.rsa-button-primary { background: var(--rsa-red); color: #fff; border: 1px solid var(--rsa-red); }
+.rsa-button-primary:hover { background: #a50d26; }
 .rsa-button-glass { color: #fff; border: 1px solid rgba(255,255,255,.42); background: rgba(255,255,255,.04); }
 .rsa-button-glass:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.7); }
 .rsa-hero-note { display: flex; align-items: center; gap: 13px; margin-top: 66px; color: rgba(255,255,255,.68); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.rsa-note-line { width: 40px; height: 1px; background: var(--rsa-amber); }
+.rsa-note-line { width: 40px; height: 1px; background: var(--rsa-red-light); }
 .rsa-hero-index { position: absolute; right: 32px; bottom: 30px; font-size: 10px; letter-spacing: .16em; color: rgba(255,255,255,.65); }
 .rsa-facts { background: #fff; border-bottom: 1px solid var(--rsa-line); }
 .rsa-facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -65,14 +67,14 @@
 .rsa-section { padding: 115px 0; }
 .rsa-intro { background: var(--rsa-paper); }
 .rsa-intro-grid { display: grid; grid-template-columns: 1fr .8fr; gap: 12%; align-items: start; }
-.rsa-eyebrow { margin: 0 0 23px; color: #9a6b27; text-transform: uppercase; font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.rsa-eyebrow { margin: 0 0 23px; color: #a50d26; text-transform: uppercase; font-size: 10px; font-weight: 800; letter-spacing: .17em; }
 .rsa-home h2 { font-size: clamp(2.5rem, 4.5vw, 4.25rem); line-height: 1.06; letter-spacing: -.055em; font-weight: 600; margin: 0; }
 .rsa-intro-heading h2 { max-width: 590px; }
-.rsa-intro-heading h2 em, .rsa-section-heading h2 em, .rsa-location h2 em { color: #a8752d; }
+.rsa-intro-heading h2 em, .rsa-section-heading h2 em, .rsa-location h2 em { color: #c8102e; }
 .rsa-intro-copy { padding-top: 40px; }
 .rsa-intro-copy p, .rsa-location-copy > p { color: var(--rsa-muted); font-size: 15px; line-height: 1.9; margin: 0 0 18px; }
-.rsa-text-link { display: inline-flex; gap: 22px; align-items: center; color: var(--rsa-ink); font-size: 12px; font-weight: 800; padding: 12px 0 8px; border-bottom: 1px solid #bd8a40; margin-top: 10px; }
-.rsa-text-link span { color: #a8752d; font-size: 17px; transition: transform .2s ease; }
+.rsa-text-link { display: inline-flex; gap: 22px; align-items: center; color: var(--rsa-ink); font-size: 12px; font-weight: 800; padding: 12px 0 8px; border-bottom: 1px solid #c8102e; margin-top: 10px; }
+.rsa-text-link span { color: #c8102e; font-size: 17px; transition: transform .2s ease; }
 .rsa-text-link:hover span { transform: translate(3px,-3px); }
 .rsa-facilities { background: #fff; }
 .rsa-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: 48px; }
@@ -83,21 +85,21 @@
 .rsa-facility-image-wrap { height: clamp(220px, 28vw, 345px); position: relative; overflow: hidden; background: #dce1df; }
 .rsa-facility-image { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .65s cubic-bezier(.2,.65,.2,1); }
 .rsa-facility-card:hover .rsa-facility-image { transform: scale(1.035); }
-.rsa-facility-number { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; width: 40px; height: 40px; background: var(--rsa-amber); color: var(--rsa-ink); font-size: 11px; font-weight: 800; }
+.rsa-facility-number { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; width: 40px; height: 40px; background: var(--rsa-red); color: #fff; font-size: 11px; font-weight: 800; }
 .rsa-facility-content { padding: 26px 27px 29px; }
-.rsa-facility-tag { color: #9a6b27; text-transform: uppercase; letter-spacing: .14em; font-size: 9px; font-weight: 800; }
+.rsa-facility-tag { color: #a50d26; text-transform: uppercase; letter-spacing: .14em; font-size: 9px; font-weight: 800; }
 .rsa-facility-content h3 { margin: 12px 0 10px; font-size: 22px; line-height: 1.25; letter-spacing: -.03em; font-weight: 650; }
 .rsa-facility-content p { color: var(--rsa-muted); font-size: 13px; line-height: 1.8; margin: 0; max-width: 540px; }
 .rsa-image-note { color: #78858a; font-size: 10px; line-height: 1.6; margin: 22px 0 0; }
 .rsa-learning { display: grid; grid-template-columns: .9fr 1.1fr; background: var(--rsa-navy); color: #fff; }
 .rsa-learning-image { min-height: 760px; background: url('/images/academy-building.png') center/cover no-repeat; }
 .rsa-learning-panel { padding: 100px clamp(40px, 7vw, 115px) 95px; }
-.rsa-eyebrow-light { color: #e8b86e; }
+.rsa-eyebrow-light { color: #ff8a8a; }
 .rsa-learning-panel h2 { font-size: clamp(2.7rem, 4vw, 4rem); }
 .rsa-learning-lead { color: #c2cfd3; font-size: 14px; line-height: 1.85; max-width: 550px; margin: 25px 0 32px; }
 .rsa-principles { border-top: 1px solid rgba(255,255,255,.18); margin-bottom: 30px; }
 .rsa-principle { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
-.rsa-principle > span { color: var(--rsa-amber); font-size: 11px; font-weight: 800; padding-top: 3px; }
+.rsa-principle > span { color: var(--rsa-red-light); font-size: 11px; font-weight: 800; padding-top: 3px; }
 .rsa-principle h3 { margin: 0 0 7px; font-size: 16px; font-weight: 650; }
 .rsa-principle p { margin: 0; color: #bdcbd0; font-size: 12px; line-height: 1.7; max-width: 440px; }
 .rsa-button-light { color: var(--rsa-ink); background: #fff; border: 1px solid #fff; }
@@ -107,7 +109,7 @@
 .rsa-location h2 { max-width: 530px; }
 .rsa-location-copy { padding-top: 15px; }
 .rsa-location-detail { display: flex; align-items: center; gap: 15px; border-block: 1px solid var(--rsa-line); padding: 20px 0; margin: 25px 0 12px; }
-.rsa-location-pin { display: grid; place-items: center; width: 42px; height: 42px; background: #e9e4d9; color: #93652b; font-size: 24px; border-radius: 50%; }
+.rsa-location-pin { display: grid; place-items: center; width: 42px; height: 42px; background: #f6e1e1; color: #a50d26; font-size: 24px; border-radius: 50%; }
 .rsa-location-detail div { display: flex; flex-direction: column; gap: 5px; }
 .rsa-location-detail strong { font-size: 13px; }
 .rsa-location-detail span:last-child { font-size: 11px; color: var(--rsa-muted); }

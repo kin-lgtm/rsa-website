@@ -3,12 +3,18 @@ import type { FormEvent, ChangeEvent } from 'react';
 import { Landmark, Send, Upload } from 'lucide-react';
 import { usePageMotion } from '../hooks/usePageMotion';
 
+const RSA_EMAIL = 'roadsafetyacademy.lk@gmail.com';
+
 const bankDetails = [
-  { key: 'Bank Name', value: 'Bank of Ceylon' },
-  { key: 'Account Name', value: 'Road Safety Academy' },
-  { key: 'Account Number', value: '0012 3456 7890' },
-  { key: 'Branch', value: 'Kilinochchi' },
-  { key: 'SWIFT Code', value: 'BCEYLKLX' },
+  { key: 'Account Holder', value: 'Road Safety Academy' },
+  { key: 'Bank Name', value: 'Hatton National Bank PLC' },
+  { key: 'Bank Code', value: '7083' },
+  { key: 'Branch', value: 'Kilinochchi South' },
+  { key: 'Branch Code', value: '146' },
+  { key: 'Bank Address', value: 'Kanagapuram Road, Kilinochchi, Sri Lanka' },
+  { key: 'Current Account No.', value: '146010012630' },
+  { key: 'SWIFT Code', value: 'HBLILKLX' },
+  { key: 'Transfer Currency', value: 'LKR (Sri Lankan Rupees)' },
 ];
 
 export default function Donate() {
@@ -18,23 +24,43 @@ export default function Donate() {
     email: '',
     phone: '',
     amount: '',
+    reference: '',
     remarks: '',
   });
-  const [slipFileName, setSlipFileName] = useState('');
+  const [slip, setSlip] = useState<File | null>(null);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState('');
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setSlipFileName(e.target.files?.[0]?.name ?? '');
+    const file = e.target.files?.[0] ?? null;
+    const tooBig = !!file && file.size > 4 * 1024 * 1024;
+    e.target.setCustomValidity(tooBig ? 'Please choose a file of up to 4 MB.' : '');
+    if (tooBig) e.target.reportValidity();
+    setSlip(file);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert('Thank you for your donation! We will verify your payment and send you a confirmation shortly.');
-    setFormData({ name: '', email: '', phone: '', amount: '', remarks: '' });
-    setSlipFileName('');
+    const form = e.currentTarget;
+    setSending(true);
+    setStatus('');
+    try {
+      const response = await fetch('/api/donate', { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      form.reset();
+      setFormData({ name: '', email: '', phone: '', amount: '', reference: '', remarks: '' });
+      setSlip(null);
+      setStatus('Thank you. Your details and receipt have been sent.');
+    } catch {
+      setStatus(`Sorry, this could not be sent. Please email your details and receipt to ${RSA_EMAIL}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -72,15 +98,25 @@ export default function Donate() {
                 ))}
               </ul>
               <p className="caption-muted">
-                After transferring, please fill in the form with your payment slip so we can
-                confirm your donation.
+                Before you transfer, check the beneficiary name, currency and transfer charges.
+                Keep your payment confirmation. Contributions are voluntary, and every donation
+                is formally acknowledged with a written receipt.
               </p>
+              <figure style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+                <img
+                  src="/donate-qr.png"
+                  alt="QR code linking to this donation page"
+                  width={220}
+                  style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }}
+                />
+                <figcaption className="caption-muted">Scan to open or share this donation page.</figcaption>
+              </figure>
             </div>
           </div>
 
           <div className="reveal-32" data-reveal data-delay="120">
             <p className="eyebrow">Donation Details</p>
-            <h2 className="heading-sm">Tell us about your gift</h2>
+            <h2 className="heading-sm">Request an acknowledgement</h2>
             <form onSubmit={handleSubmit} style={{ marginTop: '2rem' }}>
               <div className="field">
                 <label htmlFor="name">Your Name *</label>
@@ -131,6 +167,18 @@ export default function Donate() {
                 />
               </div>
               <div className="field">
+                <label htmlFor="reference">Payment Reference *</label>
+                <input
+                  type="text"
+                  id="reference"
+                  name="reference"
+                  value={formData.reference}
+                  onChange={handleChange}
+                  required
+                  placeholder="Reference used for your transfer"
+                />
+              </div>
+              <div className="field">
                 <label htmlFor="remarks">Remarks</label>
                 <textarea
                   id="remarks"
@@ -142,25 +190,26 @@ export default function Donate() {
                 ></textarea>
               </div>
               <div className="field">
-                <label htmlFor="slip">Upload Payment Slip *</label>
+                <label htmlFor="slip">Upload Payment Receipt *</label>
                 <label htmlFor="slip" className="upload-field">
                   <Upload />
-                  <span>{slipFileName || 'Choose a file (JPG, PNG or PDF)'}</span>
+                  <span>{slip?.name ?? 'Choose a file (JPG, PNG or PDF, up to 4 MB)'}</span>
                 </label>
                 <input
                   type="file"
                   id="slip"
                   name="slip"
-                  accept="image/*,.pdf"
+                  accept=".jpg,.jpeg,.png,.pdf"
                   onChange={handleFileChange}
                   required
                   className="field-file"
                 />
               </div>
-              <button type="submit" className="btn btn-block">
+              <button type="submit" className="btn btn-block" disabled={sending}>
                 <Send />
-                Submit Donation
+                {sending ? 'Sending...' : 'Submit'}
               </button>
+              <p className="caption-muted" role="status">{status}</p>
             </form>
           </div>
         </div>
