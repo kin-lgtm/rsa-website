@@ -2081,6 +2081,115 @@ main {
   height: 1rem;
 }
 
+.donation-success {
+  position: fixed;
+  width: min(32rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 3.5rem 2.5rem 2.5rem;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1.5rem 5rem rgba(23, 42, 53, 0.24);
+  text-align: center;
+  animation: donation-success-in 220ms var(--ease-out-quart) both;
+}
+
+.donation-success::backdrop {
+  background: rgba(15, 27, 34, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.donation-success__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.donation-success__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.donation-success__close:focus-visible,
+.donation-success__done:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.donation-success__close svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.donation-success__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1.5rem;
+  color: var(--accent);
+  stroke-width: 1.5;
+}
+
+.donation-success .eyebrow {
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.donation-success .heading-sm {
+  max-width: 24rem;
+  margin: 0 auto;
+}
+
+.donation-success__message {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.donation-success__done {
+  min-width: 9rem;
+  margin-top: 2rem;
+  background: var(--accent-gradient);
+  color: var(--background);
+}
+
+.donation-success__done:hover {
+  color: var(--background);
+}
+
+@keyframes donation-success-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .donation-success {
+    padding: 3.5rem 1.5rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donation-success {
+    animation: none;
+  }
+}
+
 /* ===== Info / bank-details list ===== */
 .info-list {
   margin-top: 1.5rem;
