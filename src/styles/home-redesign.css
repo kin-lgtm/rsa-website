@@ -28,7 +28,7 @@
 }
 .rsa-hero-image, .rsa-hero-shade { position: absolute; inset: 0; z-index: -1; }
 .rsa-hero-image {
-  background-image: url('/images/training-track.png');
+  background-image: url('/images/training-track.webp');
   background-size: cover; background-position: center 48%;
   transform: scale(1.015);
 }
@@ -92,7 +92,7 @@
 .rsa-facility-content p { color: var(--rsa-muted); font-size: 13px; line-height: 1.8; margin: 0; max-width: 540px; }
 .rsa-image-note { color: #78858a; font-size: 10px; line-height: 1.6; margin: 22px 0 0; }
 .rsa-learning { display: grid; grid-template-columns: .9fr 1.1fr; background: var(--rsa-navy); color: #fff; }
-.rsa-learning-image { min-height: 760px; background: url('/images/academy-building.png') center/cover no-repeat; }
+.rsa-learning-image { min-height: 760px; background: url('/images/academy-building.webp') center/cover no-repeat; }
 .rsa-learning-panel { padding: 100px clamp(40px, 7vw, 115px) 95px; }
 .rsa-eyebrow-light { color: #ffb3b3; }
 .rsa-learning-panel h2 { font-size: clamp(2.7rem, 4vw, 4rem); }
@@ -114,7 +114,7 @@
 .rsa-location-detail strong { font-size: 13px; }
 .rsa-location-detail span:last-child { font-size: 11px; color: var(--rsa-muted); }
 .rsa-cta { position: relative; isolation: isolate; background: var(--rsa-navy-deep); color: #fff; overflow: hidden; }
-.rsa-cta-bg { position: absolute; z-index: -1; inset: 0; opacity: .22; background: url('/images/roundabout-training.png') center/cover no-repeat; }
+.rsa-cta-bg { position: absolute; z-index: -1; inset: 0; opacity: .22; background: url('/images/roundabout-training.webp') center/cover no-repeat; }
 .rsa-cta::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(72,4,14,.97), rgba(72,4,14,.75)); }
 .rsa-cta-content { padding-block: 105px 115px; }
 .rsa-cta h2 { font-size: clamp(3.2rem, 6.2vw, 5.8rem); }
