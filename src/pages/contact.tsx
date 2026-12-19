@@ -50,14 +50,6 @@ const officers = [
   { name: 'Rtn. (Mr.) Jaseelan Ramachchandran', role: 'Treasurer - RSA', mobile: '+94 77 966 0031' },
 ];
 
-const reasons = [
-  'Road safety education and awareness programs',
-  'Driver training & auditing inquiries',
-  'Community empowerment & ambassador initiatives',
-  'Crash victim support & counseling referrals',
-  'Partnerships, research & advocacy collaborations',
-];
-
 export default function Contact() {
   const rootRef = usePageMotion<HTMLDivElement>();
   const [activeLocId, setActiveLocId] = useState<'office' | 'site'>('office');
@@ -111,38 +103,38 @@ export default function Contact() {
         <div className="form-grid">
           <div className="reveal-32" data-reveal data-delay="0">
             <p className="eyebrow">Our Officers</p>
-            <h2 className="heading-sm">Contact us directly</h2>
-            <table className="officer-table">
-              <tbody>
-                {officers.map((officer) => (
-                  <tr key={officer.role}>
-                    <td>
-                      <strong>{officer.name}</strong>
-                      <span>{officer.role}</span>
-                      <span>
-                        Mobile: <a href={`tel:${officer.mobile.replace(/ /g, '')}`}>{officer.mobile}</a>
-                      </span>
-                      {officer.email && (
-                        <span>
-                          Email: <a href={`mailto:${officer.email}`}>{officer.email}</a>
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="eyebrow" style={{ marginTop: '2.5rem' }}>
-              Why Contact Us?
-            </p>
-            <ul className="bullet-list">
-              {reasons.map((reason) => (
-                <li key={reason}>{reason}</li>
-              ))}
-            </ul>
+            <h2 className="heading-sm">Contact Us</h2>
+            {officers.map((officer) => (
+              <div key={officer.role} className="card" style={{ marginTop: '1.5rem' }}>
+                <ul className="info-list" style={{ marginTop: 0 }}>
+                  <li>
+                    <span className="info-key">Name</span>
+                    <span className="info-value">{officer.name}</span>
+                  </li>
+                  <li>
+                    <span className="info-key">Position</span>
+                    <span className="info-value">{officer.role}</span>
+                  </li>
+                  <li>
+                    <span className="info-key">Mobile</span>
+                    <a className="info-value" href={`tel:${officer.mobile.replace(/ /g, '')}`}>
+                      {officer.mobile}
+                    </a>
+                  </li>
+                  {officer.email && (
+                    <li>
+                      <span className="info-key">Email</span>
+                      <a className="info-value" href={`mailto:${officer.email}`}>
+                        {officer.email}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          <div className="reveal-32" data-reveal data-delay="120">
+          <div className="contact-form-col reveal-32" data-reveal data-delay="120">
             <p className="eyebrow">Get In Touch</p>
             <h2 className="heading-sm">Send us a message</h2>
             <form onSubmit={handleSubmit} style={{ marginTop: '2rem' }}>

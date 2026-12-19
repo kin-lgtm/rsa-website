@@ -2455,35 +2455,7 @@ main {
   font-size: 1.25rem;
 }
 
-/* ===== Contact page: officers table and full-width map ===== */
-.officer-table {
-  width: 100%;
-  margin-top: 2rem;
-  border-collapse: collapse;
-  background: var(--surface);
-}
-
-.officer-table td {
-  border: 1px solid var(--line-strong);
-  padding: 1.5rem;
-  overflow-wrap: anywhere;
-}
-
-.officer-table strong,
-.officer-table span {
-  display: block;
-  font-size: 1.125rem;
-  line-height: 1.7;
-}
-
-.officer-table span {
-  color: var(--muted);
-}
-
-.officer-table a {
-  color: var(--accent);
-}
-
+/* ===== Contact page: full-width map ===== */
 .contact-map {
   margin-top: 4rem;
 }
@@ -2491,5 +2463,25 @@ main {
 @media (min-width:1024px) {
   .contact-map .map-frame-wrapper {
     aspect-ratio: 16/6;
+  }
+}
+
+/* Stretch the message box so the form ends level with the officer cards. */
+.contact-form-col .caption-muted:empty {
+  margin: 0;
+}
+
+@media (min-width:1024px) {
+  .contact-form-col,
+  .contact-form-col form,
+  .contact-form-col .field:has(textarea) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-form-col form,
+  .contact-form-col .field:has(textarea),
+  .contact-form-col textarea {
+    flex: 1;
   }
 }
